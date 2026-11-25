@@ -2483,8 +2483,8 @@
         "scipy": "1.18.0",
         "tensorflow": "2.21.0"
       },
-      "sha256": "1c423bc47c0c31d3ee38435e75312502cdf933ed822373876acfc025cfbab050",
-      "duree_s": 23.8,
+      "sha256": "498f1a71165316c3aa6817b3346cea561143eb8f8a47b379a348dbd80d4db0da",
+      "duree_s": 24.1,
       "statut": "admis"
     },
     {
@@ -2610,7 +2610,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "c51da27c78dd1ac5bf5488f8b7872f25b69d6cdab0f43ee67f483839fec928fb",
+      "sha256": "fe20c23d62349710b036c07f28e8567cae3987c7e0b78a9f69894511e9fa3cfe",
       "duree_s": 2.8,
       "statut": "admis"
     },
@@ -2882,8 +2882,8 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "5e592672c1443d12156214bce9f625a08863db779badf8640b416af8b3a8c4ff",
-      "duree_s": 3.4,
+      "sha256": "77bcd595d0bd6eab0d6341e40676fc4a3af37df5df2f81cf4434b478155fec31",
+      "duree_s": 3.6,
       "statut": "admis"
     }
   ],
