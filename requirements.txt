@@ -10,5 +10,8 @@ seaborn==0.13.2
 tensorflow==2.21.*
 keras==3.15.*
 
+# Les scripts generateurs/construire_*.py téléchargent leurs jeux avec seaborn (Tips) et scikit-learn
+# (California Housing) : un accès au réseau est nécessaire à la première construction.
+
 # Ouverture des notebooks en local.
 jupyterlab>=4.0

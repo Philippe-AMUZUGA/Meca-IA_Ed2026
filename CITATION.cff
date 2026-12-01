@@ -33,3 +33,29 @@ references:
         given-names: "Philippe"
     year: 2026
     edition: "1re édition"
+  - type: book
+    title: "Practical Data Analysis: Case Studies in Business Statistics"
+    authors:
+      - family-names: "Bryant"
+        given-names: "Peter G."
+      - family-names: "Smith"
+        given-names: "Marlene A."
+    publisher:
+      name: "Richard D. Irwin"
+    location:
+      name: "Homewood, Illinois"
+    year: 1995
+    notes: "Source du jeu Tips, diffusé avec seaborn ; le dépôt fournit un script qui le télécharge, sans le redistribuer."
+  - type: article
+    title: "Sparse spatial autoregressions"
+    authors:
+      - family-names: "Pace"
+        given-names: "R. Kelley"
+      - family-names: "Barry"
+        given-names: "Ronald"
+    journal: "Statistics and Probability Letters"
+    volume: "33"
+    start: "291"
+    end: "297"
+    year: 1997
+    notes: "Source du jeu California Housing, diffusé avec scikit-learn depuis StatLib ; le dépôt fournit un script qui le télécharge, sans le redistribuer."
