@@ -1004,7 +1004,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "e5ffc97481d437522963750fb11b9a63daddbcb4af277f70085ec31107969e36",
+      "sha256": "df6998ef0a0b6428cc36f59573bed7fa485b34ee8d10e209942595d2703b0a2f",
       "duree_s": 8.0,
       "statut": "admis"
     },
@@ -1128,14 +1128,15 @@
       "sens": "max",
       "decimales": 3,
       "base_test": {
-        "methode": "aleatoire",
+        "methode": "groupes",
         "test_size": 0.25,
         "random_state": 42,
         "colonne_groupe": null,
-        "lignes_test": 131,
-        "empreinte_sha256": "b92a3fec3fb94d87e6c243c1792059f78bd1897febfb040f5f9bc2aa4ba76579"
+        "groupes": "GroupShuffleSplit sur une signature des colonnes brutes, effort exclu ; un relevé par groupe de chaque côté",
+        "lignes_test": 125,
+        "empreinte_sha256": "b8ef6b5540e7b2682877785fd629f6790a08b9a3376189103233fb70a6f2c683"
       },
-      "score_reference": "0.911",
+      "score_reference": "0.920",
       "versions": {
         "matplotlib": "3.11.1",
         "numpy": "2.4.6",
@@ -1145,7 +1146,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "a813870b77449b40f232ff02214825767a91b1a195da384293eed22e59894e70",
+      "sha256": "24d44b32488de2f158fb1e688a19b19a78d888b94146ea3f1f377722e51fc4c4",
       "duree_s": 3.5,
       "statut": "admis"
     },
@@ -2891,7 +2892,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "390091f60bc818a7632f7a711da44b4dd98c47b7d0a9f975d4f6bbf3f02fdcf8",
+      "sha256": "d2b0bc34d468c23d348fc2186844fe37b61f627f665f92c7df40f4f52119a813",
       "duree_s": 3.6,
       "statut": "admis"
     }
