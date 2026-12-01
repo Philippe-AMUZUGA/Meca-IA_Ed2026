@@ -2,7 +2,7 @@
 
 Dossier des jeux de données du dépôt `Meca-IA_Ed2026` (Méca-IA).
 
-**Avertissement :** les jeux de données de ce dépôt ont un sens mécanique donné par transformation : les noms de colonnes, et parfois les valeurs, sont modifiés pour obtenir des ordres de grandeur réalistes. Certains partent de jeux publics connus, d'autres sont générés par l'auteur. Les métamodèles et les lois issus des estimateurs d'apprentissage automatique de ces notebooks ne doivent pas servir en application réelle. Pour refaire l'apprentissage, chargez vos propres données : c'est la méthode qui compte.
+**Avertissement :** les jeux de données de ce dépôt ont un sens mécanique donné par transformation : les noms de colonnes, et parfois les valeurs, sont modifiés pour obtenir des ordres de grandeur réalistes. Certains partent de jeux publics connus, d'autres sont des jeux simulés. Les métamodèles et les lois issus des estimateurs d'apprentissage automatique de ces notebooks ne doivent pas servir en application réelle. Pour refaire l'apprentissage, chargez vos propres données : c'est la méthode qui compte.
 
 ## Format
 
@@ -13,9 +13,13 @@ import pandas as pd
 df = pd.read_excel("donnees/MecaIA-<identifiant>.xlsx")
 ```
 
+## Trois jeux construits par script
+
+`MecaIA-Reduction_Rebuts.xlsx`, `MecaIA-Resistance_Composite.xlsx` et `MecaIA-Resistance_Traction_Composite.xlsx` ne sont pas distribués avec le dépôt : ils dérivent de jeux publics (Tips, California Housing) dont la licence d'origine n'est pas établie. Les scripts `generateurs/construire_reduction_rebuts.py` et `generateurs/construire_resistance_composite.py` les téléchargent à leur source (seaborn, scikit-learn), appliquent la transformation décrite dans [`LICENSE-DONNEES.md`](../LICENSE-DONNEES.md) et écrivent les classeurs dans ce dossier. Les notebooks E04-1, E05-2 et E18-1 lancent ce script à leur première exécution si le classeur manque ; un accès au réseau est nécessaire une fois.
+
 ## Sur Colab
 
-Un notebook ouvert seul dans Colab ne voit pas ce dossier. Sa première cellule récupère dans le dépôt public les jeux qu'il lit ; sinon, ouvrez le panneau des fichiers de Colab, créez un dossier `donnees` à la racine de l'espace de travail et téléversez-y les classeurs utiles. La cellule « Préparation du dépôt (Colab) » de chaque notebook vérifie leur présence et liste ce qui manque. Voir la section « Dans Colab » du [`README`](../README.md).
+Un notebook ouvert seul dans Colab ne voit pas ce dossier. Sa première cellule récupère dans le dépôt public les jeux qu'il lit (pour E04-1, E05-2 et E18-1, la cellule « Construction du jeu » récupère le script et construit le jeu) ; sinon, ouvrez le panneau des fichiers de Colab, créez un dossier `donnees` à la racine de l'espace de travail et téléversez-y les classeurs utiles. La cellule « Préparation du dépôt (Colab) » des autres notebooks vérifie leur présence et liste ce qui manque. Voir la section « Dans Colab » du [`README`](../README.md).
 
 ## Où trouver le reste
 

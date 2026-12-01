@@ -3,7 +3,7 @@
   "titre_affiche": "Méca-IA",
   "edition": "2026",
   "version": "0.1.0",
-  "reference_git": "main",
+  "reference_git": "v2026.1",
   "url_depot": "https://github.com/philippe-amuzuga/Meca-IA_Ed2026",
   "ouvrages": [
     {
@@ -43,8 +43,8 @@
       "cible": "Disp/mm (déplacement maximal, mm)",
       "type_probleme": "régression, substitut de calcul par éléments finis",
       "unites": "dimensions en mm, contrainte en MPa, déplacement en mm, durée de calcul en s",
-      "origine_publique": "jeu construit, cent calculs par éléments finis d'une plaque de 400 × 200 × 20 mm à trou centré, diamètre de 10 à 110 mm, traction de 1 000 N",
-      "licence_origine": "sans objet, jeu construit",
+      "origine_publique": "jeu simulé, cent calculs par éléments finis d'une plaque de 400 × 200 × 20 mm à trou centré, diamètre de 10 à 110 mm, traction de 1 000 N",
+      "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, sorties du solveur conservées telles quelles (dont une colonne de messages vide et six colonnes constantes)."
     },
     {
@@ -60,8 +60,8 @@
       "cible": "qualite_soudure (conforme, non-conforme)",
       "type_probleme": "classification binaire",
       "unites": "expérience en années, température en °C, intensité en A, épaisseur en mm, vitesse en mm/min",
-      "origine_publique": "jeu construit, simulation de 900 soudures d'une campagne d'essais par le script generateurs/generer_qualite_soudure.py (graine 42), sans jeu public d'origine",
-      "licence_origine": "sans objet, jeu construit",
+      "origine_publique": "jeu simulé, simulation de 900 soudures d'une campagne d'essais par le script generateurs/generer_qualite_soudure.py (graine 42), sans jeu public d'origine",
+      "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, simulation produite par le script du dépôt : la commande `python generateurs/generer_qualite_soudure.py verifier donnees` régénère le jeu, le compare au classeur et contrôle ses propriétés."
     },
     {
@@ -79,7 +79,10 @@
       "unites": "temps de cycle en min, énergie en kWh/kg, température en °C, taux en %",
       "origine_publique": "Tips (Bryant et Smith, 1995, Practical Data Analysis), 244 additions de restaurant, diffusé avec seaborn",
       "licence_origine": "non précisée par la source",
-      "transformation": "Jour, repas, sexe et fumeur deviennent machine, régime, équipe, opérateur et fumée d'huile, les grandeurs numériques sont réinterprétées en grandeurs de lot, et les colonnes de rebuts et de classe de qualité sont construites."
+      "transformation": "Jour, repas, sexe et fumeur deviennent machine, régime, équipe, opérateur et fumée d'huile, les grandeurs numériques sont réinterprétées en grandeurs de lot, et les colonnes de rebuts et de classe de qualité sont construites.",
+      "statut": "à construire : classeur non distribué, produit par le script ; sha256 et octets sont ceux du classeur de référence, dont le script reproduit chaque cellule (valeurs et types)",
+      "source": "Tips (Bryant et Smith, 1995), téléchargé par seaborn.load_dataset(\"tips\")",
+      "script": "generateurs/construire_reduction_rebuts.py"
     },
     {
       "id": "Surveillance_Vibratoire",
@@ -94,9 +97,9 @@
       "cible": "duree_vie_restante_RUL_h (h) en régression, alarme_criticite (0 ou 1) en classification",
       "type_probleme": "régression et classification, sélection de variables",
       "unites": "vitesse en tr/min, charge en kN, pression en bar, débit en L/min, vibrations en mm/s, température en °C, émission acoustique en dB, courant en A, puissance en kW, durée de vie en h",
-      "origine_publique": "jeu construit, relevés simulés d'un parc de 150 machines tournantes",
-      "licence_origine": "sans objet, jeu construit",
-      "transformation": "Aucune, simulation produite directement dans ce contexte."
+      "origine_publique": "Iris (Fisher, 1936), UCI Machine Learning Repository, doi:10.24432/C56C76",
+      "licence_origine": "CC BY 4.0",
+      "transformation": "Quatre colonnes de capteurs (vibration globale, température de palier, émission acoustique, courant moteur) sont des mises à l'échelle linéaires des quatre mesures des fleurs, qui gardent leurs valeurs ; les autres colonnes, dont l'indice de dégradation, la durée de vie restante et l'alarme, sont construites, et des cases sont vidées."
     },
     {
       "id": "Criticite_Fissures",
@@ -128,7 +131,7 @@
       "cible": "Defaut (sain, jeu d'accouplement, déséquilibrage, défaut de denture, défaut de roulement, désalignement)",
       "type_probleme": "classification multiclasse",
       "unites": "valeurs efficaces des amplitudes vibratoires en mm/s, kurtosis et facteur de crête sans dimension",
-      "origine_publique": "jeu simulé, généré par l'auteur : spectres de machines tournantes simulés pour six états par le script generateurs/generer_diagnostic_vibratoire.py (graine 42), sans jeu public d'origine",
+      "origine_publique": "jeu simulé, spectres de machines tournantes pour six états par le script generateurs/generer_diagnostic_vibratoire.py (graine 42), sans jeu public d'origine",
       "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, simulation produite par le script du dépôt : la commande `python generateurs/generer_diagnostic_vibratoire.py verifier donnees` régénère le jeu, le compare au classeur et contrôle ses propriétés."
     },
@@ -181,7 +184,10 @@
       "unites": "résistance en MPa, réglages de procédé sans unité déclarée",
       "origine_publique": "California Housing (Pace et Barry, 1997, Sparse Spatial Autoregressions), StatLib, 20 640 districts du recensement californien de 1990",
       "licence_origine": "non précisée par la source",
-      "transformation": "Échantillon de 2 000 districts dont les huit variables sont réinterprétées en réglages de stratification, la valeur médiane des logements devenant la résistance, écrêtée à 700 MPa ; la colonne du taux d'additifs, issue de la longitude et donc négative, est décalée de 125 pour valoir de 0,70 à 10,35."
+      "transformation": "Échantillon de 2 000 districts dont les huit variables sont réinterprétées en réglages de stratification, la valeur médiane des logements devenant la résistance, écrêtée à 700 MPa ; la colonne du taux d'additifs, issue de la longitude et donc négative, est décalée de 125 pour valoir de 0,70 à 10,35. L'échantillon est fixé par une liste de positions dans le script, et les colonnes sont arrondies.",
+      "statut": "à construire : classeur non distribué, produit par le script ; sha256 et octets sont ceux du classeur de référence, dont le script reproduit chaque cellule (valeurs et types)",
+      "source": "California Housing (Pace et Barry, 1997), téléchargé par sklearn.datasets.fetch_california_housing",
+      "script": "generateurs/construire_resistance_composite.py"
     },
     {
       "id": "TimeSeries_RUL",
@@ -196,8 +202,8 @@
       "cible": "Duree_Vie_Restante_Cycles (cycles)",
       "type_probleme": "séries temporelles, régression par machine (100 unités)",
       "unites": "cycles en heures, charge en %, vitesse en tr/min, température en K, pression en bar, vibration en mm/s, courant en A, contamination en ppm",
-      "origine_publique": "jeu construit, simulation de 100 machines suivies cycle par cycle jusqu'à la défaillance",
-      "licence_origine": "sans objet, jeu construit",
+      "origine_publique": "jeu simulé, simulation de 100 machines suivies cycle par cycle jusqu'à la défaillance",
+      "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, simulation produite directement dans ce contexte."
     },
     {
@@ -266,7 +272,10 @@
       "unites": "résistance en MPa, réglages de procédé sans unité déclarée",
       "origine_publique": "California Housing (Pace et Barry, 1997, Sparse Spatial Autoregressions), StatLib, 20 640 districts du recensement californien de 1990",
       "licence_origine": "non précisée par la source",
-      "transformation": "Les huit variables des districts sont réinterprétées en réglages de stratification (la longitude, décalée de 125 pour devenir positive, devient le taux d'additifs, de 0,65 à 10,69, la latitude la vitesse de refroidissement) et la valeur médiane des logements devient la résistance (100 fois la valeur plus 200 MPa)."
+      "transformation": "Les huit variables des districts sont réinterprétées en réglages de stratification (la longitude, décalée de 125 pour devenir positive, devient le taux d'additifs, de 0,65 à 10,69, la latitude la vitesse de refroidissement) et la valeur médiane des logements devient la résistance (100 fois la valeur plus 200 MPa).",
+      "statut": "à construire : classeur non distribué, produit par le script ; sha256 et octets sont ceux du classeur de référence, dont le script reproduit chaque cellule (valeurs et types)",
+      "source": "California Housing (Pace et Barry, 1997), téléchargé par sklearn.datasets.fetch_california_housing",
+      "script": "generateurs/construire_resistance_composite.py"
     },
     {
       "id": "Fleche_Poutre",
@@ -332,7 +341,7 @@
       "cible": "effort_max_kN, effort maximal de la presse, kN",
       "type_probleme": "régression, données à nettoyer",
       "unites": "diametre en mm ou in, hauteur_mm en mm, temperature en °C ou °F, vitesse_mm_s en mm/s, effort_max_kN en kN",
-      "origine_publique": "jeu simulé, formule de Siebel du refoulement, graine 2029",
+      "origine_publique": "jeu simulé, loi de refoulement d'un plot de 20 à 350 °C, graine 2029",
       "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, jeu simulé directement dans ce contexte (loi connue, bruit et cases vides documentés)."
     },
@@ -752,7 +761,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "2b54c5b5517696fc90a89d60bbac8d3ea71619ec02fde630f625e08dd8ebf522",
+      "sha256": "52cd12c703d1713306ceb2497ee651d0ed08c81259d6d168b6cfb00bdb44a361",
       "duree_s": 2.2,
       "statut": "admis"
     },
@@ -795,7 +804,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "d66447dbd9200b3e6452331fe279fdf3412c4432c7b31c5061d1e6f323ed6b24",
+      "sha256": "6125069f1bdcad7cbd7c212d9e54d931597b17aa910d3dbeaba3ace92c4730c4",
       "duree_s": 2.0,
       "statut": "admis"
     },
@@ -845,7 +854,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "d00c1f2f409167575fa8a85d3968056ed1f46a5d5493b5f2f46ae6f210192445",
+      "sha256": "ff1f346db444b4e73468fbada6e69c45a842ef6b760bd56264a7ce4af01aa527",
       "duree_s": 4.4,
       "statut": "admis"
     },
@@ -893,7 +902,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "9c9a277155c2abc78e278634139dcdeb5e88da1e56a2a605540ce4f22b7d052c",
+      "sha256": "68ec3b6ed3471872be365e2ed0bde8f7940d20a24dec9af2bd5e07820b647880",
       "duree_s": 4.8,
       "statut": "admis"
     },
@@ -935,7 +944,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "a6ca82c159a3c3ca10ae2a312e39bb83c6614ecfb454cec387713b9fd3cd84df",
+      "sha256": "597b9a1e0d80b0f8f0d893f5756cbe8f8de76cdf80a728f476c83c8720e8d928",
       "duree_s": 4.7,
       "statut": "admis"
     },
@@ -995,7 +1004,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "391070beb649942bfc050435dbfa932eeba14c909f61d6d2e788ab9c8fe1f7d2",
+      "sha256": "e5ffc97481d437522963750fb11b9a63daddbcb4af277f70085ec31107969e36",
       "duree_s": 8.0,
       "statut": "admis"
     },
@@ -1045,7 +1054,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "efc87388e4793aa5b3601123267235be303e025b430e80e265ac8137f53492ba",
+      "sha256": "9ea2d6e23d1d5f9ff2fc49876b5ef8a9de6d051f05456120020a4a9a91c4e9ca",
       "duree_s": 3.1,
       "statut": "admis"
     },
@@ -1054,7 +1063,7 @@
       "ouvrage": "meca-ia",
       "chapitre": 4,
       "section": 1,
-      "titre_section": "Mettre les variables à l'échelle dans un pipeline",
+      "titre_section": "Coder et mettre à l'échelle",
       "jeu": "Reduction_Rebuts",
       "cible": "taux_rebuts_pct",
       "entrees": [
@@ -1091,7 +1100,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "c0980ca86231b94b1e6a35f2dde9f25b7242c32c9b23da4b2ebfe4086e369a41",
+      "sha256": "737a527b0c39d579004679254957f16431ad2a5dc0d81d2e78609abde6f6342c",
       "duree_s": 4.4,
       "statut": "admis"
     },
@@ -1100,7 +1109,7 @@
       "ouvrage": "meca-ia",
       "chapitre": 4,
       "section": 2,
-      "titre_section": "Combler les manques et coder les catégories",
+      "titre_section": "Combler, sélectionner, extraire et assembler",
       "jeu": "Presse_Brute",
       "cible": "effort_max_kN",
       "entrees": [
@@ -1136,7 +1145,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "12dbda3ca2cf67a18d88b5af5f84d5bd4f0a77cd5e9d0adc6125302aecbf5b86",
+      "sha256": "a813870b77449b40f232ff02214825767a91b1a195da384293eed22e59894e70",
       "duree_s": 3.5,
       "statut": "admis"
     },
@@ -1179,7 +1188,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "b16c9bf985a034d8f53b874aa271949acc890c6cdad0b88f28ffcc899c14c24c",
+      "sha256": "4bcdfa292ab8bbcc2b62736e7252fd92a1803eaa9605fa429c671f2743a2fb89",
       "duree_s": 3.2,
       "statut": "admis"
     },
@@ -1225,7 +1234,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "5d2fda4e468fca7376e8afedbb7f60506a067c99add91f416dc5a8008a04edd5",
+      "sha256": "53e4ae8584e08bf97ef5e152555f2926c6978ad9853c44edce56a18b0c8f43c7",
       "duree_s": 4.2,
       "statut": "admis"
     },
@@ -1272,8 +1281,8 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "964854a4fcd8bdaaa489ac32030e106aa66d78fc7636970959935ea3e3fc81c6",
-      "duree_s": 3.0,
+      "sha256": "109e0a3fcac4d3bce00224e76751fe79c7499f10a67f1c1314edd367eb842af4",
+      "duree_s": 3.2,
       "statut": "admis"
     },
     {
@@ -1339,7 +1348,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "70161860449a256b98528f432eb08ecb2ec733af828e98bd0f7f940f714a0cc2",
+      "sha256": "a15b2eaa5cfa8defd6df6a9151cb5580a69d1dec22260c0b312230735da029ad",
       "duree_s": 2.5,
       "statut": "admis"
     },
@@ -1381,7 +1390,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "993f2376498eff2545cb3a9eb8cbad6616a606a0859d258e6259b884e89d3301",
+      "sha256": "1474652195d89aa038ccf45f12bb440f7d9c6c7d08bf518b8c212c5cb5928747",
       "duree_s": 6.9,
       "statut": "admis"
     },
@@ -1425,7 +1434,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "a1986197b40276b62c94867fda7e4a5037cf451cd89a7572ac62370588d82bc3",
+      "sha256": "2bd1665edfe8b34dbd34ddaa2a8ec6a99e57c7ac99e28fc89efad5823f7bd68e",
       "duree_s": 17.7,
       "statut": "admis"
     },
@@ -1469,7 +1478,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "543f736a5a2789c472b5f7f6bb83626d19780e8f59231e76b90b472e50faf2c4",
+      "sha256": "3850c9ac15ce88d20d2688d71a7326a320e8483aa376f0fc2745d8fd37ca13dd",
       "duree_s": 3.8,
       "statut": "admis"
     },
@@ -1478,7 +1487,7 @@
       "ouvrage": "meca-ia",
       "chapitre": 8,
       "section": 2,
-      "titre_section": "Faire voter des arbres indépendants",
+      "titre_section": "Faire voter des arbres diversifiés",
       "jeu": "AI4I_maintenance",
       "cible": "Panne",
       "entrees": [
@@ -1513,7 +1522,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "1d9e5d3c5f4cbc5be16af59e6902b793c185f2ed2cf1e7f5a163c881076a6227",
+      "sha256": "54eac9d9f8d4da29c3f2c2198c3b0c554730d73e08548622935c40e90c34a064",
       "duree_s": 9.1,
       "statut": "admis"
     },
@@ -1557,7 +1566,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "3a970bc8784a7a36dcbe717de7f4b74f9edf7306e2d55f42c8f737f984e2f59d",
+      "sha256": "6a187f8046d5bd91ca5dc02b470c827e0602c1679de2eb490cef2ed22bf3feba",
       "duree_s": 17.9,
       "statut": "admis"
     },
@@ -1600,7 +1609,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "1077bb84a5a3d75c9a54e4421bcdf8d3abfb3cb5382878ed694c61e1de06cb9c",
+      "sha256": "cc586eaff780f54d59bd78675e7e898e492e8aa54c4eab735e4419696da3e597",
       "duree_s": 5.5,
       "statut": "admis"
     },
@@ -1642,7 +1651,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "f320c6dc5d8a6be90dfb80229ae2a8c90a518c33e4f6519160cbc211457fbb3c",
+      "sha256": "c59e952117dbac6d54a47678a17e25433408819ddabe484b55eab4c2773f76a7",
       "duree_s": 4.6,
       "statut": "admis"
     },
@@ -1684,7 +1693,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "08b3869db439fc4b1532f72e263ef38a3a84aecd65e5b808bcc6b137c32c4f1f",
+      "sha256": "31df1f010645c527c4b27cbf945a36d761f4190235febb0be6625b37ec100127",
       "duree_s": 4.4,
       "statut": "admis"
     },
@@ -1725,7 +1734,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "ceac9da6c1a390e3d672752a22d30fbd8896c6c894001ccdb9f8455fb94fd0c2",
+      "sha256": "49a6a8c4d3517189325ea6b71504b7a77a032462314558943ee4c873c38b0258",
       "duree_s": 2.9,
       "statut": "admis"
     },
@@ -1768,7 +1777,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "64d5c731fad571bac730068c079fe6d94eaade303d00d77380bbd25a73bd840d",
+      "sha256": "7a3cb1b754cd77ebaf68d2a740ed9c34c1d55005fa4e8fa4603c785759b68206",
       "duree_s": 3.2,
       "statut": "admis"
     },
@@ -1818,7 +1827,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "17b7e2ab0c9ed666c80e813e52455dd4c6c10ce9b06a4be3610232992bfaff5e",
+      "sha256": "4b7a0275dfc4a2f686f018198831c511a400fe753385ec15f42c8745529dc15b",
       "duree_s": 4.9,
       "statut": "admis"
     },
@@ -1863,7 +1872,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "520599936bf6615aef25f6cb50f30f90670ac12055cfc9df1e5be26fd520776f",
+      "sha256": "a47c0a866d3d3d3887af0734043d0b6540cadeebd46240f07f49f2144c54b567",
       "duree_s": 5.1,
       "statut": "admis"
     },
@@ -1904,7 +1913,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "2d9892ec430c3fec483801752dd377bbe48561e6e017eac87b60ba591717147d",
+      "sha256": "7719ed43fb9d763a0e071c52ba3753d6064fc7b36c968527e55fa8f9c8b6e703",
       "duree_s": 3.4,
       "statut": "admis"
     },
@@ -1938,7 +1947,7 @@
         "lignes_test": 120,
         "empreinte_sha256": "af5d94afca5f052593c715353f0f3a84570b62898ce63fd86a708eed12859f81"
       },
-      "score_reference": "0.248",
+      "score_reference": "0.247",
       "versions": {
         "matplotlib": "3.11.1",
         "numpy": "2.4.6",
@@ -1948,7 +1957,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "d6e3640174e8ad31c003bfe93258e04afc96b05ad3d0424bf004d3783b39f542",
+      "sha256": "1d3137067827ef40e81117169f4b3f3bd9984e8757ad40b3ddfa50933863c7c7",
       "duree_s": 2.5,
       "statut": "admis"
     },
@@ -1992,7 +2001,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "0c2f6080889e41223203e17defadf74f1d4c584b7089fe6e1831151b89d0b1fb",
+      "sha256": "5fe743f14dccf17494f29492b2f153904ed0131ab896389d2566b96bc7ee4e24",
       "duree_s": 3.1,
       "statut": "admis"
     },
@@ -2037,7 +2046,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "dc3db618a55c25bea6afeb716945ba438d929ee8df9c98df4b86f4b8824c462a",
+      "sha256": "48a58b644ec5d8377c5cccf1b90cc3d9947c3c43593aa2fb8b490dff02e89645",
       "duree_s": 7.6,
       "statut": "admis"
     },
@@ -2079,7 +2088,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "f495a1b0a474c53fe3d0a52ab236675d37ad561dacdb99002d28ed6dea7d4ce5",
+      "sha256": "6514bc4bb998bfd3bc33bed543a9059d80656239e0a0b961be4d13108389d013",
       "duree_s": 6.9,
       "statut": "admis"
     },
@@ -2121,7 +2130,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "003d6a2162d8c6acaf3f45048ea4176dfb9bcd82bf9d7880591c3c3a17ca9672",
+      "sha256": "d645d4617b1ce7c93156341ef1433edb357e1deda91942ded7a1cbb807ee8e6d",
       "duree_s": 7.7,
       "statut": "admis"
     },
@@ -2174,7 +2183,7 @@
         "scipy": "1.18.0",
         "tensorflow": "2.21.0"
       },
-      "sha256": "aa02024e8c3f15e050dffc4da9cdd9d7e69c452bbaf7cbde0707eae40c0ef6fd",
+      "sha256": "f0db580c3c9f4dc4c98cebcb8ef03c151a2f2ba78728038c4a433af94a2928ae",
       "duree_s": 37.5,
       "statut": "admis"
     },
@@ -2277,7 +2286,7 @@
         "scipy": "1.18.0",
         "tensorflow": "2.21.0"
       },
-      "sha256": "0edb1e1fa9843a945b39753a362abe26da0106004b25346a9a1020978853c2f1",
+      "sha256": "ec68b8fed1e9edb323916d0467eb8d2df94efc5a26ccbc702227441aa2279f8a",
       "duree_s": 40.9,
       "statut": "admis"
     },
@@ -2380,7 +2389,7 @@
         "scipy": "1.18.0",
         "tensorflow": "2.21.0"
       },
-      "sha256": "c68e2ccfb13ed82210b4db184e586870f21f2e895b79ac088ded6eb0c9b76d7c",
+      "sha256": "e7f31051228d3a0a61d5453a5ce409c53658911efe1c4b2d9edac895855655fc",
       "duree_s": 28.9,
       "statut": "admis"
     },
@@ -2483,7 +2492,7 @@
         "scipy": "1.18.0",
         "tensorflow": "2.21.0"
       },
-      "sha256": "498f1a71165316c3aa6817b3346cea561143eb8f8a47b379a348dbd80d4db0da",
+      "sha256": "7fd803f3a54247d49d172a996036eea4cf9289c93d46e4463148050f9c54ac9e",
       "duree_s": 24.1,
       "statut": "admis"
     },
@@ -2527,7 +2536,7 @@
         "scipy": "1.18.0",
         "tensorflow": "2.21.0"
       },
-      "sha256": "7a82a2905ac84ed388736dc16399f98402f943e247620759712c573ca57cb14f",
+      "sha256": "bb07e35c778a80415cfb74b5f813d0998043fd1448387a5422bbdbb19d554fcc",
       "duree_s": 58.4,
       "statut": "admis"
     },
@@ -2571,7 +2580,7 @@
         "scipy": "1.18.0",
         "tensorflow": "2.21.0"
       },
-      "sha256": "dfe117693631a68f7d0068a2d857f71c6dafe43653bc628ae5a8aa3b5616ec57",
+      "sha256": "0369b1d65e4d55404ef44fe501d5db926db9344af00316bf19798b02c1fd0b15",
       "duree_s": 46.6,
       "statut": "admis"
     },
@@ -2610,8 +2619,8 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "fe20c23d62349710b036c07f28e8567cae3987c7e0b78a9f69894511e9fa3cfe",
-      "duree_s": 2.8,
+      "sha256": "9b036896ba7f799dcef6e38943e1e3d9129479073d099016e4244add6b18bc97",
+      "duree_s": 3.1,
       "statut": "admis"
     },
     {
@@ -2653,7 +2662,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "896abae85ebe9e7fb53c4eff220a0d3a3ee209e415b38bef181825adf202df86",
+      "sha256": "b274a6d46a6ec11c7d2f6f422f216d1860165f8dcab75c87889a466969ed720f",
       "duree_s": 4.4,
       "statut": "admis"
     },
@@ -2662,7 +2671,7 @@
       "ouvrage": "meca-ia",
       "chapitre": 18,
       "section": 1,
-      "titre_section": "Étude de régression : résistance d'un composite",
+      "titre_section": "Étude de régression : auditer un jeu de substitution",
       "jeu": "Resistance_Traction_Composite",
       "cible": "resistance_traction_MPa",
       "entrees": [
@@ -2699,7 +2708,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "5d9bb2c600e450f7489d4aca5ca0cebd19ddfee85f651155e86ebdeee6d679ea",
+      "sha256": "460f0d80807810e3fb6efc47ca3b82ac2c0eb649d5c73677d7a14d6855a80820",
       "duree_s": 7.9,
       "statut": "admis"
     },
@@ -2747,7 +2756,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "800dbe327273134de218de8cbf36d067acdc9b34a8c7a717e9ed5acb7cf37171",
+      "sha256": "4f3cc3f7e55124d6b54ce1c1177e083b02fe4bcc2524eb132a8988e45868e89f",
       "duree_s": 7.8,
       "statut": "admis"
     },
@@ -2793,7 +2802,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "e6832b48ee50f054d6666d405e71a8b77cc714ae06f5730b792d5b0a34adc17e",
+      "sha256": "02926962e2cedd4bd8234776466f539d488f4ad72d74255d72d90a5d38d9d46e",
       "duree_s": 5.5,
       "statut": "admis"
     },
@@ -2837,7 +2846,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "4f44b012be7c30c4a6688c3ac260996815fe419f5501163ab8f66ce81b7842e8",
+      "sha256": "d4b5376968922f16ee372c4ddb47a5a45e8a6d299c2c24c0d1ccd1b781e19680",
       "duree_s": 3.9,
       "statut": "admis"
     },
@@ -2882,7 +2891,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "77bcd595d0bd6eab0d6341e40676fc4a3af37df5df2f81cf4434b478155fec31",
+      "sha256": "390091f60bc818a7632f7a711da44b4dd98c47b7d0a9f975d4f6bbf3f02fdcf8",
       "duree_s": 3.6,
       "statut": "admis"
     }
