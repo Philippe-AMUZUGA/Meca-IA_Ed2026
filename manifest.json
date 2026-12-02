@@ -620,8 +620,8 @@
     {
       "id": "Laminoir",
       "fichier": "donnees/MecaIA-Laminoir.xlsx",
-      "sha256": "88358b1228538eb4bedd660fd04e21c0ab11351c7176a1939bf118cce61f981c",
-      "octets": 1564099,
+      "sha256": "cf52286299bd9f538c55d290d0e90a566aa8fa31503668258a2889bf204b92e1",
+      "octets": 1644603,
       "lignes": 14400,
       "colonnes": 24,
       "feuilles": [
@@ -1989,10 +1989,10 @@
         "random_state": 42,
         "colonne_groupe": "temps_coupe_min",
         "colonne_serie": "outil",
-        "lignes_test": 155,
-        "empreinte_sha256": "111d18b6da1dd27e240915cba8d01624af7b85421328e535287f6a41baef9c45"
+        "lignes_test": 153,
+        "empreinte_sha256": "a1cb288c82cef9c82ad2cc589f05eeb05d19e4cb677124ff6a4fdfe4f3af50be"
       },
-      "score_reference": "0.2035",
+      "score_reference": "0.1931",
       "versions": {
         "matplotlib": "3.11.1",
         "numpy": "2.4.6",
@@ -2002,7 +2002,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "5fe743f14dccf17494f29492b2f153904ed0131ab896389d2566b96bc7ee4e24",
+      "sha256": "acc43324aa2f860bf058f6a3e8a0d2cf5275b1e3cf1509f0f43a65d202c9a7b1",
       "duree_s": 3.1,
       "statut": "admis"
     },
@@ -2537,7 +2537,7 @@
         "scipy": "1.18.0",
         "tensorflow": "2.21.0"
       },
-      "sha256": "bb07e35c778a80415cfb74b5f813d0998043fd1448387a5422bbdbb19d554fcc",
+      "sha256": "c3669d0106eb681f0a85b2832d2e9d3fa377e416e66eb92b55e075616a4e94a6",
       "duree_s": 58.4,
       "statut": "admis"
     },
@@ -2581,7 +2581,7 @@
         "scipy": "1.18.0",
         "tensorflow": "2.21.0"
       },
-      "sha256": "0369b1d65e4d55404ef44fe501d5db926db9344af00316bf19798b02c1fd0b15",
+      "sha256": "79c1fce9ec898e2e9737627cc575a383a4c55ff29f731412b8677495ad99a4a9",
       "duree_s": 46.6,
       "statut": "admis"
     },
@@ -2892,7 +2892,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "d2b0bc34d468c23d348fc2186844fe37b61f627f665f92c7df40f4f52119a813",
+      "sha256": "92608310567c67b3659d275cbd3120c7d5e198b5295e5847d96902c4af72400f",
       "duree_s": 3.6,
       "statut": "admis"
     }
