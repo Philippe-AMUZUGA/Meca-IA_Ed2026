@@ -627,7 +627,7 @@
       "feuilles": [
         "Sheet1"
       ],
-      "cible": "les 18 colonnes sigma_*, eps_*, force_*, moment_*, prévues pas à pas",
+      "cible": "les 18 colonnes `sigma_*`, `eps_*`, `force_*`, `moment_*`, prévues pas à pas",
       "type_probleme": "série temporelle, régression multisortie séquence à séquence",
       "unites": "temps_s en s, pression_MPa en MPa, temperature_huile_C en °C, consigne_ecartement_mm en mm, sigma_xx_MPa en MPa, sigma_yy_MPa en MPa, sigma_zz_MPa en MPa, sigma_xy_MPa en MPa, sigma_xz_MPa en MPa, sigma_yz_MPa en MPa, eps_xx_um_m en µm/m, eps_yy_um_m en µm/m, eps_zz_um_m en µm/m, eps_xy_um_m en µm/m, eps_xz_um_m en µm/m, eps_yz_um_m en µm/m, force_x_kN en kN, force_y_kN en kN, force_z_kN en kN, moment_x_kNm en kN·m, moment_y_kNm en kN·m, moment_z_kNm en kN·m",
       "origine_publique": "jeu simulé, cage de laminoir (Lamé, cédage, jeu et plasticité), graine 2040",
@@ -684,6 +684,23 @@
       "origine_publique": "jeu simulé, usure cachée de réducteurs et classe de risque de panne, graine 2054",
       "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, jeu simulé directement dans ce contexte (loi connue, bruit et cases vides documentés)."
+    },
+    {
+      "id": "Joints_Soudes_Fatigue",
+      "fichier": "donnees/MecaIA-Joints_Soudes_Fatigue.xlsx",
+      "sha256": "17da63ae6c5c35da857ba02dd0c2a4e5c3b2bb2c91e55c9d27c2e6e66353a1f8",
+      "octets": 51084,
+      "lignes": 1320,
+      "colonnes": 6,
+      "feuilles": [
+        "Donnees"
+      ],
+      "cible": "log10_N, durée de vie logarithmique du joint, décades (4 à 7)",
+      "type_probleme": "régression, qualification d'un modèle (tolérance, côté défavorable, ordre de variantes, domaine d'emploi)",
+      "unites": "F_N_mm en N/mm, FAT_MPa en MPa, t_mm en mm, angle_deg en degrés, log10_N en décades, Ensemble en catégorie",
+      "origine_publique": "jeu simulé, loi de Basquin et dispersion log-normale, graine 19 ; 900 cas d'ajustement, 300 de test et 120 d'usage sans cible",
+      "licence_origine": "sans objet, jeu simulé",
+      "transformation": "Aucune, jeu simulé directement dans ce contexte (loi connue ; les 120 lignes d'usage n'ont pas de cible)."
     },
     {
       "id": "Temperature_Paliers",
@@ -2812,6 +2829,92 @@
       "ouvrage": "meca-ia",
       "chapitre": 19,
       "section": 1,
+      "titre_section": "Qualifier la précision d'une durée",
+      "jeu": "Joints_Soudes_Fatigue",
+      "cible": "log10_N",
+      "entrees": [
+        "F_N_mm",
+        "FAT_MPa",
+        "t_mm",
+        "angle_deg"
+      ],
+      "unite_cible": "décades",
+      "sujet": "meca-ia/C19/E19-1_Joints_Soudes_Fatigue_Precision.ipynb",
+      "corrige": "meca-ia/C19/E19-1_Joints_Soudes_Fatigue_Precision_CORRIGE.ipynb",
+      "metrique": "mae",
+      "sens": "min",
+      "decimales": 3,
+      "base_test": {
+        "methode": "aleatoire",
+        "test_size": 0.25,
+        "random_state": 42,
+        "colonne_groupe": null,
+        "lignes_test": 300,
+        "empreinte_sha256": "67cdff702539a52bd99dfa5d72c1e3089dae1e61d3e2f35d04a873f8a7197220",
+        "lignes_completes": true
+      },
+      "score_reference": "0.255",
+      "versions": {
+        "matplotlib": "3.11.1",
+        "numpy": "2.4.6",
+        "openpyxl": "3.1.5",
+        "pandas": "3.0.5",
+        "python": "3.12.0",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.18.0"
+      },
+      "sha256": "97f899080b2c9f9df06b07b28dadbff3e0396d858874afa93d2f9d69e39b2a4f",
+      "duree_s": 3.9,
+      "statut": "admis"
+    },
+    {
+      "id": "E19-2",
+      "ouvrage": "meca-ia",
+      "chapitre": 19,
+      "section": 2,
+      "titre_section": "Départager deux variantes et borner l'emploi",
+      "jeu": "Joints_Soudes_Fatigue",
+      "cible": "log10_N",
+      "entrees": [
+        "F_N_mm",
+        "FAT_MPa",
+        "t_mm",
+        "angle_deg"
+      ],
+      "unite_cible": "décades",
+      "sujet": "meca-ia/C19/E19-2_Joints_Soudes_Fatigue_Ordre.ipynb",
+      "corrige": "meca-ia/C19/E19-2_Joints_Soudes_Fatigue_Ordre_CORRIGE.ipynb",
+      "metrique": "accuracy",
+      "sens": "max",
+      "decimales": 3,
+      "base_test": {
+        "methode": "stratifie",
+        "test_size": 0.25,
+        "random_state": 42,
+        "colonne_groupe": "FAT_MPa",
+        "lignes_test": 300,
+        "empreinte_sha256": "dee70b29a53cba80007da08bdad34f192de9ca171751b207abcbf1280fbdd173",
+        "lignes_completes": true
+      },
+      "score_reference": "0.952",
+      "versions": {
+        "matplotlib": "3.11.1",
+        "numpy": "2.4.6",
+        "openpyxl": "3.1.5",
+        "pandas": "3.0.5",
+        "python": "3.12.0",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.18.0"
+      },
+      "sha256": "b9005b58335d3f807c9ef66a2c13e93bd92ad0536bea5bae0d1b1eaf01c96143",
+      "duree_s": 26.0,
+      "statut": "admis"
+    },
+    {
+      "id": "E20-1",
+      "ouvrage": "meca-ia",
+      "chapitre": 20,
+      "section": 1,
       "titre_section": "Enregistrer et recharger un modèle",
       "jeu": "Temperature_Paliers",
       "cible": "temperature_palier_C",
@@ -2823,8 +2926,8 @@
         "heures_depuis_revision"
       ],
       "unite_cible": "°C",
-      "sujet": "meca-ia/C19/E19-1_Temperature_Paliers.ipynb",
-      "corrige": "meca-ia/C19/E19-1_Temperature_Paliers_CORRIGE.ipynb",
+      "sujet": "meca-ia/C20/E20-1_Temperature_Paliers.ipynb",
+      "corrige": "meca-ia/C20/E20-1_Temperature_Paliers_CORRIGE.ipynb",
       "metrique": "r2",
       "sens": "max",
       "decimales": 3,
@@ -2847,14 +2950,14 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "d4b5376968922f16ee372c4ddb47a5a45e8a6d299c2c24c0d1ccd1b781e19680",
+      "sha256": "3a7380ca426c7298f3e2d16d737b964fe860d376a66f089281be89acb99806ac",
       "duree_s": 3.9,
       "statut": "admis"
     },
     {
-      "id": "E19-2",
+      "id": "E20-2",
       "ouvrage": "meca-ia",
-      "chapitre": 19,
+      "chapitre": 20,
       "section": 2,
       "titre_section": "Surveiller la dérive, décider du réentraînement",
       "jeu": "Diagnostic_Anomalies",
@@ -2868,8 +2971,8 @@
         "temperature_C"
       ],
       "unite_cible": "0 ou 1",
-      "sujet": "meca-ia/C19/E19-2_Diagnostic_Anomalies.ipynb",
-      "corrige": "meca-ia/C19/E19-2_Diagnostic_Anomalies_CORRIGE.ipynb",
+      "sujet": "meca-ia/C20/E20-2_Diagnostic_Anomalies.ipynb",
+      "corrige": "meca-ia/C20/E20-2_Diagnostic_Anomalies_CORRIGE.ipynb",
       "metrique": "f1_macro",
       "sens": "max",
       "decimales": 3,
@@ -2892,7 +2995,7 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "92608310567c67b3659d275cbd3120c7d5e198b5295e5847d96902c4af72400f",
+      "sha256": "ca429bdf11f266c5ec664b92f40dc69a14bdaba43b9789b585f6755fd49dc896",
       "duree_s": 3.6,
       "statut": "admis"
     }

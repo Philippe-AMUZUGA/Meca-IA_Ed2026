@@ -10,6 +10,10 @@ seaborn==0.13.2
 tensorflow==2.21.*
 keras==3.15.*
 
+# Défi E19-2 : tau de Kendall à seuil de rapport. Version v1.1.0 de la bibliothèque, épinglée par son commit ;
+# l'installation depuis GitHub demande git.
+ratio-gated-kendall @ git+https://github.com/Philippe-AMUZUGA/ratio-gated-kendall@70d289b6cab9aeeb4aa60acc889be96b14c0a0e8
+
 # Les scripts generateurs/construire_*.py téléchargent leurs jeux avec seaborn (Tips) et scikit-learn
 # (California Housing) : un accès au réseau est nécessaire à la première construction.
 
