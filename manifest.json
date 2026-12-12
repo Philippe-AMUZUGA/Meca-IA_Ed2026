@@ -2863,8 +2863,8 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "97f899080b2c9f9df06b07b28dadbff3e0396d858874afa93d2f9d69e39b2a4f",
-      "duree_s": 3.9,
+      "sha256": "9edf44905649cc0fe878db75b39f97fea3cfbfbfb29a9030742e5a7b0eec69cf",
+      "duree_s": 4.7,
       "statut": "admis"
     },
     {
@@ -2906,8 +2906,8 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "b9005b58335d3f807c9ef66a2c13e93bd92ad0536bea5bae0d1b1eaf01c96143",
-      "duree_s": 26.0,
+      "sha256": "44eb56dafcee21101687170bec08ca03785932b2792a8d93fe9a587cc178bd1f",
+      "duree_s": 17.7,
       "statut": "admis"
     },
     {
